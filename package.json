@@ -1,0 +1,14 @@
+{
+  "name": "waveform-portal",
+  "version": "0.1.0",
+  "description": "Fictional wholesale ordering portal backend: lot-level inventory, FEFO allocation, orders, invoices, audit log.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed.js --reset",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  }
+}
