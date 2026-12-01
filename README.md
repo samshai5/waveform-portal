@@ -1,4 +1,4 @@
-# Waveform Portal (phase 1: API)
+## Wholesale Ordering API (phase 1)
 
 Backend for a **fictional** wholesale ordering portal: retailers order regulated, lot-tracked goods from a
 distributor; the distributor allocates stock by expiry date, ships, invoices, and keeps an audit trail.

@@ -1,5 +1,5 @@
 {
-  "name": "waveform-portal",
+  "name": "wholesale-ordering-api",
   "version": "0.1.0",
   "description": "Fictional wholesale ordering portal backend: lot-level inventory, FEFO allocation, orders, invoices, audit log.",
   "type": "module",
