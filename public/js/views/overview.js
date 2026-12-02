@@ -1,12 +1,14 @@
 import { api } from '../api.js';
 import { chip, date, h, money, setHtml } from '../format.js';
 import { lotState } from '../logic.js';
+import { barChart, dollars, inventoryByProduct, invoiceTotals, ordersByStatus, stockChart } from '../charts.js';
 
 export async function render(root, app) {
-  const [orders, invoices, lots] = await Promise.all([
+  const [orders, invoices, lots, products] = await Promise.all([
     api.get('/orders?limit=200'),
     api.get('/invoices?limit=200'),
     api.get('/inventory/lots?limit=200'),
+    api.get('/products?limit=200'),
   ]);
   const toHandle = orders.data.filter((o) => o.status === 'pending' || o.status === 'confirmed').length;
   const owed = invoices.data.reduce((sum, i) => sum + i.balance_cents, 0);
@@ -27,6 +29,25 @@ export async function render(root, app) {
       <a class="stat" href="#/invoices"><strong>${money(owed)}</strong><span>owed across ${invoices.data.filter((i) => i.balance_cents > 0).length} invoices</span></a>
       <a class="stat ${overdue.length ? 'alert' : ''}" href="#/invoices"><strong>${money(overdueSum)}</strong><span>overdue on ${overdue.length} ${overdue.length === 1 ? 'invoice' : 'invoices'}</span></a>
       <a class="stat ${attention ? 'alert' : ''}" href="#/inventory"><strong>${attention}</strong><span>lots held back from sale</span></a>
+    </div>
+
+    <div class="charts">
+      <section class="panel">
+        <h2>Orders by status</h2>
+        ${barChart(ordersByStatus(orders.data), { title: 'Orders by status' })}
+        <p class="hint">${orders.data.length} orders in total. <a href="#/orders">See all orders</a></p>
+      </section>
+      <section class="panel">
+        <h2>Invoices</h2>
+        ${barChart(invoiceTotals(invoices.data), { title: 'Invoices in dollars', format: dollars })}
+        <p class="hint">Collected so far, owed but not yet due, and overdue. <a href="#/invoices">See all invoices</a></p>
+      </section>
+      <section class="panel wide">
+        <h2>Inventory by product</h2>
+        <p class="key"><span><i class="sw-ok"></i>Sellable units</span><span><i class="sw-warn"></i>Held back: expired, too close to expiry, or quarantined</span></p>
+        ${stockChart(inventoryByProduct(products.data, lots.data, app.today, app.minDays), { title: 'Units on hand by product' })}
+        <p class="hint"><a href="#/inventory">See every lot</a></p>
+      </section>
     </div>
 
     <div class="two-col">

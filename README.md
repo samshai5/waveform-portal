@@ -3,7 +3,7 @@
 Backend and demo front end for a **fictional** wholesale ordering portal: retailers order regulated, lot-tracked
 goods from a distributor; the distributor allocates stock by expiry date, ships, invoices, and keeps an audit trail.
 
-**Live demo:** _add your Render link here after deploying (see [Deploy the live demo](#deploy-the-live-demo))._
+**Live demo:** https://wholesale-ordering-api.onrender.com
 The free host sleeps when idle, so the first load can take about 30 seconds.
 
 > Built as a portfolio project. Every brand, product, retailer, license number, and address is invented.
@@ -14,7 +14,7 @@ The free host sleeps when idle, so the first load can take about 30 seconds.
 | Phase | Scope | State |
 |---|---|---|
 | 1 | Database, REST API, business rules, tests | **done** |
-| 2 | Demo front end: new order with live lot preview, orders, inventory, invoices, audit log (plain JavaScript, no build step) | **done** |
+| 2 | Demo front end: new order with live lot preview, overview charts, orders, inventory, invoices, audit log (plain JavaScript and hand-drawn SVG, no build step) | **done** |
 | 3 | Compliance sync worker + mock state-tracking API | planned |
 | 4 | SQL reports, dashboard, delivery manifest | planned |
 | 5 | Polish: architecture diagram, demo video | planned |
@@ -32,7 +32,7 @@ node --version        # v22.13 or newer
 npm run seed          # creates data/portal.db with a fictional distributor
 npm start             # API only, http://localhost:3001
 npm run demo          # API + front end + fictional data, http://localhost:3001
-npm test              # 42 tests
+npm test              # 49 tests
 ```
 
 `npm run demo` serves the front end from `public/` at the same address as the API, fills an empty database with the

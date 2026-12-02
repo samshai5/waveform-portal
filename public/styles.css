@@ -108,6 +108,25 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .steps-list, .rules { margin: 0; padding-left: 1.2rem; }
 .steps-list li, .rules li { margin-bottom: .5rem; }
 
+/* Charts */
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.charts .panel { margin-bottom: 0; }
+.charts .wide { grid-column: 1 / -1; }
+.chart { display: block; width: 100%; height: auto; }
+.chart .k { font-size: 11px; fill: var(--muted); }
+.chart .v { font-size: 11px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.chart .axis { stroke: var(--line); stroke-width: 1; }
+.tone-ok { fill: var(--ok); }
+.tone-info { fill: var(--info); }
+.tone-neutral { fill: #7b8594; }
+.tone-bad { fill: var(--bad); }
+.tone-warn { fill: #b86e00; }
+.key { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin: 0 0 .5rem; }
+.key i { display: inline-block; width: .75rem; height: .75rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
+.key .sw-ok { background: var(--ok); }
+.key .sw-warn { background: #b86e00; }
+@media (max-width: 40rem) { .charts { grid-template-columns: minmax(0, 1fr); } }
+
 /* New order */
 .order-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
 fieldset { border: 0; padding: 0; margin: 1rem 0; display: grid; gap: .6rem; }
