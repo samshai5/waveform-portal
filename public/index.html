@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wholesale Ordering Portal</title>
+  <meta name="description" content="Live demo of a wholesale ordering API with lot-level inventory, first-expired-first-out allocation, invoicing and an audit log. All data is fictional.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>Wholesale portal</strong>
+          <span>Fictional distributor</span>
+        </div>
+      </div>
+      <nav aria-label="Main">
+        <a href="#/" data-nav="overview">Overview</a>
+        <a href="#/order" data-nav="order">New order</a>
+        <a href="#/orders" data-nav="orders">Orders</a>
+        <a href="#/inventory" data-nav="inventory">Inventory</a>
+        <a href="#/invoices" data-nav="invoices">Invoices</a>
+        <a href="#/audit" data-nav="audit">Audit log</a>
+      </nav>
+      <div class="side-foot">
+        <p>Every name, license number and address here is invented.</p>
+        <a href="/products" target="_blank" rel="noopener">Open the raw API</a>
+        <button type="button" id="reset" class="ghost" hidden>Reset demo data</button>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <p class="loading">Loading. The free demo host sleeps when idle, so the first visit can take about 30 seconds.</p>
+    </main>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <noscript><p class="loading">This demo needs JavaScript. The API itself is at <a href="/products">/products</a>.</p></noscript>
+</body>
+</html>

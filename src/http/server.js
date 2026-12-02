@@ -3,6 +3,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { createRouter } from './router.js';
 import { routes } from './routes.js';
+import { serveStatic } from './static.js';
 
 const MAX_BODY_BYTES = 1_000_000;
 
@@ -46,10 +47,20 @@ function keyMatches(header, apiKey) {
  * Builds (but does not start) the HTTP server.
  *  - now: injectable clock, so tests can control "today"
  *  - minShelfLifeDays: lots closer to expiry than this are not sold
- *  - apiKey: if set, every request except /health needs "Authorization: Bearer <key>"
+ *  - apiKey: if set, every API request except /health needs "Authorization: Bearer <key>"
+ *  - publicDir: if set, GET requests that match no API route are served from this folder (the front end)
+ *  - demo: enables POST /demo/reset, which wipes and re-seeds the database (public demo only)
  */
-export function createApp({ db, now = () => new Date(), minShelfLifeDays = 14, apiKey = '', corsOrigin = 'http://localhost:3000' }) {
-  const ctx = { db, now, minShelfLifeDays };
+export function createApp({
+  db,
+  now = () => new Date(),
+  minShelfLifeDays = 14,
+  apiKey = '',
+  corsOrigin = 'http://localhost:3000',
+  publicDir = '',
+  demo = false,
+}) {
+  const ctx = { db, now, minShelfLifeDays, demo, lastDemoReset: 0 };
   const match = createRouter(routes);
 
   return http.createServer(async (req, res) => {
@@ -68,11 +79,15 @@ export function createApp({ db, now = () => new Date(), minShelfLifeDays = 14, a
       const url = new URL(req.url, 'http://localhost');
       if (req.method === 'OPTIONS') return send(204);
 
+      const found = match(req.method, url.pathname);
+
+      // The front end's files are public; only API calls need the key.
+      if (!found.handler && !found.allowed?.length && (await serveStatic(publicDir, req, res, url.pathname))) return;
+
       if (apiKey && url.pathname !== '/health' && !keyMatches(req.headers.authorization, apiKey)) {
         throw new AppError(401, 'UNAUTHORIZED', 'A valid API key is required');
       }
 
-      const found = match(req.method, url.pathname);
       if (!found.handler) {
         if (found.allowed?.length) {
           return send(405, { error: { code: 'METHOD_NOT_ALLOWED', message: `Use ${found.allowed.join(', ')}` } }, {

@@ -1,3 +1,5 @@
+import { resetDemo } from '../demo.js';
+import { AppError } from '../errors.js';
 import { listAudit } from '../services/audit.js';
 import { getLot, listLots, receiveLot, setLotStatus } from '../services/inventory.js';
 import { getInvoice, listInvoices, recordPayment } from '../services/invoices.js';
@@ -7,7 +9,20 @@ import { getRetailer, listRetailers } from '../services/retailers.js';
 
 /** [method, path, handler]. A handler returns { status?, body }. Services do the real work. */
 export const routes = [
-  ['GET', '/health', ({ ctx }) => ({ body: { status: 'ok', time: ctx.now().toISOString() } })],
+  ['GET', '/health', ({ ctx }) => ({ body: { status: 'ok', time: ctx.now().toISOString(), demo: ctx.demo, min_shelf_life_days: ctx.minShelfLifeDays } })],
+
+  // Public demo only (DEMO_MODE=1): put the fictional data back the way it started.
+  [
+    'POST',
+    '/demo/reset',
+    ({ ctx }) => {
+      if (!ctx.demo) throw new AppError(404, 'NOT_FOUND', 'No route for /demo/reset');
+      const wait = 10_000 - (Date.now() - ctx.lastDemoReset);
+      if (wait > 0) throw new AppError(429, 'TOO_MANY_RESETS', `Reset again in ${Math.ceil(wait / 1000)} seconds`);
+      ctx.lastDemoReset = Date.now();
+      return { body: { reset: true, seeded: resetDemo(ctx.db, { now: ctx.now }) } };
+    },
+  ],
 
   ['GET', '/products', ({ ctx, query }) => ({ body: listProducts(ctx, query) })],
   ['GET', '/products/:id', ({ ctx, params }) => ({ body: getProduct(ctx, params.id) })],

@@ -77,7 +77,7 @@ export async function startApp(options = {}) {
     const text = await res.text();
     return { status: res.status, headers: res.headers, body: text ? JSON.parse(text) : undefined };
   };
-  return { ctx, db, clock, call, close: () => new Promise((r) => server.close(r)) };
+  return { ctx, db, clock, base, call, close: () => new Promise((r) => server.close(r)) };
 }
 
 /** Runs fn and returns the AppError it throws (fails the test if nothing is thrown). */
